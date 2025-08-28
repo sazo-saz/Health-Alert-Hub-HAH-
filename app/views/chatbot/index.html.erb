@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Health Impact Chatbot</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #f4f4f4, #e0e0e0);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .chat-container {
+      width: 400px;
+      background-color: #fff;
+      border-radius: 15px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .chat-header {
+      background: linear-gradient(135deg, #007bff, #0056b3);
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+      border-bottom: 1px solid #ddd;
+    }
+    .chat-messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      background: #f9f9f9;
+    }
+    .message {
+      margin-bottom: 15px;
+      display: flex;
+    }
+    .message.user {
+      justify-content: flex-end;
+    }
+    .message.bot {
+      justify-content: flex-start;
+    }
+    .message-content {
+      max-width: 70%;
+      padding: 10px 15px;
+      border-radius: 15px;
+      position: relative;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+    .message.user .message-content {
+      background: #007bff;
+      color: #fff;
+      border-bottom-right-radius: 5px;
+    }
+    .message.bot .message-content {
+      background: #e0e0e0;
+      color: #333;
+      border-bottom-left-radius: 5px;
+    }
+    .chat-input {
+      display: flex;
+      padding: 15px;
+      background: #fff;
+      border-top: 1px solid #ddd;
+    }
+    .chat-input input {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 25px;
+      outline: none;
+      font-size: 14px;
+      transition: border-color 0.3s ease;
+    }
+    .chat-input input:focus {
+      border-color: #007bff;
+    }
+    .chat-input button {
+      padding: 10px 20px;
+      background: linear-gradient(135deg, #007bff, #0056b3);
+      color: #fff;
+      border: none;
+      border-radius: 25px;
+      margin-left: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.3s ease;
+    }
+    .chat-input button:hover {
+      background: linear-gradient(135deg, #0056b3, #007bff);
+    }
+    .options-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .option-button {
+      padding: 8px 12px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.3s ease;
+    }
+
+    .option-button:hover {
+      background: #0056b3;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Back to Home Link -->
+  <div style="position: absolute; top: 20px; left: 20px;">
+    <a href="<%= root_path %>" style="
+      padding: 10px 18px;
+      background: linear-gradient(135deg, #007bff, #0056b3);
+      color: white;
+      text-decoration: none;
+      border-radius: 25px;
+      font-size: 14px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      transition: background 0.3s ease;
+    ">🏠 Back to Home</a>
+  </div>
+
+  <div class="chat-container">
+    <div class="chat-header">
+      Health Impact Chatbot
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="message bot">Hello! I can help you with health impact insights based on air quality. Ask me anything.</div>
+    </div>
+    <div class="chat-input">
+      <input type="text" id="user-input" placeholder="Type your message...">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    function sendMessage(message = null) {
+      const userInput = document.getElementById('user-input');
+      const chatMessages = document.getElementById('chat-messages');
+      const userMessage = message || userInput.value.trim();
+
+      if (userMessage === '') return;
+
+      // Add user message to chat
+      chatMessages.innerHTML += `<div class="message user"><div class="message-content">${userMessage}</div></div>`;
+
+      // Send message to server
+      fetch('/chatbot/send_message', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').content
+        },
+        body: JSON.stringify({ message: userMessage })
+      })
+      .then(response => response.json())
+      .then(data => {
+        // Add bot response to chat
+        chatMessages.innerHTML += `<div class="message bot"><div class="message-content">${data.response}</div></div>`;
+
+        // If the bot suggests options, display them as buttons
+        if (data.options) {
+          let buttonsHtml = "<div class='message bot'><div class='message-content'>Choose a topic:</div><div class='options-container'>";
+          data.options.forEach(option => {
+            buttonsHtml += `<button class="option-button" onclick="sendMessage('${option}')">${option}</button>`;
+          });
+          buttonsHtml += "</div></div>";
+
+          chatMessages.innerHTML += buttonsHtml;
+        }
+
+        chatMessages.scrollTop = chatMessages.scrollHeight; // Scroll to bottom
+      });
+
+      userInput.value = ''; // Clear input
+    }
+
+    // Allow pressing Enter to send message
+    document.getElementById('user-input').addEventListener('keypress', function (e) {
+      if (e.key === 'Enter') {
+        sendMessage();
+      }
+    });
+  </script>
+
+  <%= csrf_meta_tags %>
+</body>
+</html>

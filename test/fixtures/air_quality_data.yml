@@ -1,0 +1,35 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  record_id: 1
+  aqi: 1.5
+  pm10: 1.5
+  pm2_5: 1.5
+  no2: 1.5
+  so2: 1.5
+  o3: 1.5
+  temperature: 1.5
+  humidity: 1.5
+  wind_speed: 1.5
+  respiratory_cases: 1
+  cardiovascular_cases: 1
+  hospital_admissions: 1
+  health_impact_score: 1.5
+  health_impact_class: MyString
+
+two:
+  record_id: 1
+  aqi: 1.5
+  pm10: 1.5
+  pm2_5: 1.5
+  no2: 1.5
+  so2: 1.5
+  o3: 1.5
+  temperature: 1.5
+  humidity: 1.5
+  wind_speed: 1.5
+  respiratory_cases: 1
+  cardiovascular_cases: 1
+  hospital_admissions: 1
+  health_impact_score: 1.5
+  health_impact_class: MyString

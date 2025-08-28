@@ -1,0 +1,2 @@
+module AqiGameHelper
+end

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>AQI City Defender</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/aqi_game/style.css" />
+  </head>
+  <body>
+    <h1>🌞 AQI City Defender 🌚</h1>
+
+    <div style="position: absolute; top: 20px; left: 20px;">
+    <a href="<%= root_path %>" style="
+      padding: 10px 18px;
+      background: linear-gradient(135deg, #007bff, #0056b3);
+      color: white;
+      text-decoration: none;
+      border-radius: 25px;
+      font-size: 14px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      transition: background 0.3s ease;
+    ">🏠 Back to Home</a>
+  </div>
+
+    <div id="game-status" class="status-box">Loading...</div>
+
+    <div class="btn-group">
+      <button onclick="applyAction('build_park')">🌳 Build Park</button>
+      <button onclick="applyAction('ban_diesel')">🚗❌ Ban Diesel Cars</button>
+      <button onclick="applyAction('run_awareness')">📢 Awareness</button>
+      <button onclick="nextDay()">🕹️ Next Day</button>
+      <button onclick="applyAction('build_factory')">🏭 Build Factory</button>
+      <button onclick="applyAction('burn_waste')">🔥 Burn Waste</button>
+      <button onclick="applyAction('cut_trees')">🪓 Cut Trees</button>
+      <button onclick="applyAction('fuel_subsidy')">⛽ Subsidize Fuel</button>
+    </div>
+
+    <div class="score-box" id="score">Final Score: -</div>
+
+    <div class="aqi-bar">
+      <div id="aqi-fill" class="aqi-fill"></div>
+    </div>
+
+    <div id="warning-popup" class="warning-popup hidden">
+      ⚠️ Danger! AQI is Hazardous! Take action now!
+    </div>
+
+    <div class="smog smog1"></div>
+    <div class="smog smog2"></div>
+    <div class="smog smog3"></div>
+
+    <script src="/aqi_game/script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>HAH! - Health Alert Hub</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #fff; 
+      color: #58c016;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1000px; 
+      background-color: #0e1f35;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      padding: 20px;
+      margin: 20px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .header h1 {
+      color: #58c016;
+      font-size: 2.5rem;
+      margin: 0;
+    }
+
+    .header p {
+      color: #90ee90;
+      font-size: 1.2rem;
+      margin: 5px 0 0;
+    }
+
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      gap: 10px;
+    }
+
+    .nav-link {
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #007bff;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      transition: background-color 0.3s ease;
+    }
+
+    .nav-link:hover {
+      background-color: #0056b3;
+    }
+
+    .user-info {
+      margin: 10px 0 20px;
+      font-size: 1.1rem;
+      color: #90ee90;
+    }
+
+    .tableauPlaceholder {
+      width: 100%;
+      height: auto; 
+      border-radius: 10px; 
+      margin-top: 30px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      display: flex;
+      justify-content: center; 
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 20px;
+      color: #90ee90;
+      font-size: 0.9rem;
+    }
+
+    .footer a {
+      color: #58c016;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header Section -->
+    <div class="header">
+      <h1>HAH! - Health Alert Hub</h1>
+      <p>Your gateway to understanding air quality and health impacts</p>
+    </div>
+
+    <!-- User Info & Auth Links -->
+    <% if user_signed_in? %>
+      <div class="user-info">
+        Welcome, <%= current_user.email %>!
+      </div>
+      <div class="nav-row">
+        <a href="<%= chatbot_path %>" class="nav-link">💭 Talk to the Health Impact Chatbot</a>
+        <a href="/game" class="nav-link">🎮 Play AQI Defender Game</a>
+        <%= link_to '🚪 Logout', destroy_user_session_path, method: :delete, class: 'nav-link' %>
+        </div>
+    <% else %>
+      <div class="nav-row">
+        <a href="<%= chatbot_path %>" class="nav-link">💭 Talk to the Health Impact Chatbot</a>
+        <a href="/game" class="nav-link">🎮 Play AQI Defender Game</a>
+        <%= link_to '🔐 Login', new_user_session_path, class: 'nav-link' %>
+        <%= link_to '📝 Sign Up', new_user_registration_path, class: 'nav-link' %>
+      </div>
+    <% end %>
+
+    <!-- Tableau Dashboard -->
+    <div class='tableauPlaceholder' id='viz1739467540965' style='position: relative'>
+      <noscript>
+        <a href='#'>
+          <img alt='Dashboard 1' src='https://public.tableau.com/static/images/ai/airquality_17394642747850/Dashboard1/1_rss.png' style='border: none' />
+        </a>
+      </noscript>
+      <object class='tableauViz' style='display:none;'>
+        <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
+        <param name='embed_code_version' value='3' />
+        <param name='site_root' value='' />
+        <param name='name' value='airquality_17394642747850/Dashboard1' />
+        <param name='tabs' value='no' />
+        <param name='toolbar' value='yes' />
+        <param name='static_image' value='https://public.tableau.com/static/images/ai/airquality_17394642747850/Dashboard1/1.png' />
+        <param name='animate_transition' value='yes' />
+        <param name='display_static_image' value='yes' />
+        <param name='display_spinner' value='yes' />
+        <param name='display_overlay' value='yes' />
+        <param name='display_count' value='yes' />
+        <param name='language' value='en-US' />
+      </object>
+    </div>
+    <script type='text/javascript'>
+      var divElement = document.getElementById('viz1739467540965');
+      var vizElement = divElement.getElementsByTagName('object')[0];
+      if (divElement.offsetWidth > 800) {
+        vizElement.style.width = '1000px'; 
+        vizElement.style.height = '827px';
+      } else if (divElement.offsetWidth > 500) {
+        vizElement.style.width = '1000px'; 
+        vizElement.style.height = '827px';
+      } else {
+        vizElement.style.width = '100%';
+        vizElement.style.height = '777px';
+      }
+      var scriptElement = document.createElement('script');
+      scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+      vizElement.parentNode.insertBefore(scriptElement, vizElement);
+    </script>
+
+    <!-- Footer Section -->
+    <div class="footer">
+      &copy; 2025 HAH! - Health Alert Hub. All rights reserved. |
+      <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<style>
+  body {
+    font-family: 'Arial', sans-serif;
+    background-color: #0e1f35;
+    color: #58c016;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .auth-container {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 30px;
+    width: 400px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+  }
+
+  .auth-container h2 {
+    color: #0e1f35;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .form-group {
+    margin-bottom: 15px;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 5px;
+    color: #0e1f35;
+  }
+
+  input[type="email"],
+  input[type="password"],
+  input[type="password_confirmation"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+  }
+
+  .submit-button {
+    width: 100%;
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background 0.3s ease;
+  }
+
+  .submit-button:hover {
+    background: linear-gradient(135deg, #0056b3, #007bff);
+  }
+
+  .auth-links {
+    text-align: center;
+    margin-top: 15px;
+  }
+
+  .auth-links a {
+    color: #58c016;
+    text-decoration: none;
+    margin: 0 5px;
+  }
+
+  .auth-links a:hover {
+    text-decoration: underline;
+  }
+</style>
+
+
+
+<h2>Log In</h2>
+
+<div class="auth-container">
+  <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+    <div class="form-group">
+      <%= f.label :email %>
+      <%= f.email_field :email, autofocus: true %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :password %>
+      <%= f.password_field :password %>
+    </div>
+
+    <%= f.submit "Log in", class: "submit-button" %>
+  <% end %>
+
+  <div class="auth-links">
+    <%= link_to "Forgot your password?", new_password_path(resource_name) %><br>
+    <%= link_to "Don't have an account? Sign up", new_registration_path(resource_name) %>
+  </div>
+</div>
